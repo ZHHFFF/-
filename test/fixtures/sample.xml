@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:pc="https://podcastindex.org/namespace/1.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+<title>Sample independent show</title>
+<description>A synthetic fixture. No publisher content.</description>
+<itunes:author>Fixture author</itunes:author>
+<item>
+ <title>Sample test episode</title><guid>fixture-1</guid>
+ <enclosure url="https://media.example.org/sample.wav" type="audio/wav" />
+ <pc:transcript url="./sample.vtt" type="text/vtt" />
+ <pc:transcript url="./ignored.json" type="application/json" />
+</item>
+<item><title>Ignore video</title><enclosure url="https://media.example.org/video.mp4" type="video/mp4" /></item>
+<item><title>Reject insecure URL</title><enclosure url="http://media.example.org/plain.wav" type="audio/wav" /></item>
+</channel>
+</rss>

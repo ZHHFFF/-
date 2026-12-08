@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f2ee">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https:; img-src 'self' https:; media-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>拾音播客</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>拾音播客</div>
+      <button id="theme" class="round" type="button" aria-label="切换浅深色">◐</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <div class="dock">
+      <section id="mini" class="mini" aria-label="迷你播放器" hidden>
+        <button id="open-player" type="button" class="mini-open">
+          <span id="mini-art"></span><span><strong id="mini-title"></strong><small id="mini-show"></small></span>
+        </button>
+        <button id="mini-play" type="button" class="round" aria-label="播放">▶</button>
+        <progress id="mini-progress" max="1" value="0" aria-label="播放进度"></progress>
+      </section>
+      <nav aria-label="主导航">
+        <button data-tab="discover" aria-current="page" type="button"><span aria-hidden="true">✦</span>发现</button>
+        <button data-tab="search" type="button"><span aria-hidden="true">⌕</span>搜索</button>
+        <button data-tab="library" type="button"><span aria-hidden="true">♡</span>我的</button>
+      </nav>
+    </div>
+  </div>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-inner">
+      <header class="player-top">
+        <button id="close-player" class="round" type="button" aria-label="收起播放器">⌄</button>
+        <span>正在播放</span>
+        <button id="player-favorite" class="round" type="button" aria-label="收藏单集">♡</button>
+      </header>
+      <div id="player-art"></div>
+      <div class="playing-caption"><h1 id="player-title"></h1><p id="player-show"></p></div>
+      <div class="timeline">
+        <input id="seek" type="range" value="0" min="0" max="0" step="0.1" aria-label="播放进度" disabled>
+        <div><output id="elapsed">0:00</output><output id="duration">—</output></div>
+      </div>
+      <div class="transport">
+        <button id="back15" class="round" type="button" aria-label="后退 15 秒">−15</button>
+        <button id="play" class="round primary" type="button" aria-label="播放">▶</button>
+        <button id="forward30" class="round" type="button" aria-label="前进 30 秒">+30</button>
+        <label class="rate"><span class="sr-only">播放倍速</span><select id="speed"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+      </div>
+      <p id="audio-status" role="status" hidden></p>
+      <section class="transcript" aria-labelledby="transcript-title">
+        <div class="subheading">
+          <h2 id="transcript-title">字幕</h2>
+          <button id="follow" type="button" class="pill" hidden>回到当前句</button>
+        </div>
+        <p id="transcript-status" role="status"></p>
+        <div id="cues" class="cues" role="region" aria-label="时间字幕" tabindex="0" hidden></div>
+        <div class="caption-actions">
+          <label class="pill upload">导入 SRT / VTT<input id="transcript-file" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip"></label>
+          <button id="restore-transcript" type="button" class="pill" hidden>恢复 RSS 字幕</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <audio id="audio" preload="metadata"></audio>
+  <div id="notice" role="status" class="notice" hidden></div>
+</body>
+</html>

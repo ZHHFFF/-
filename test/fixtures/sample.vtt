@@ -1,0 +1,10 @@
+WEBVTT
+
+NOTE This is a synthetic parser fixture.
+
+intro
+00:00.250 --> 00:02.000 align:start
+<v Speaker>Original &amp; clear
+
+00:08.100 --> 00:10.000
+日本語の字幕
