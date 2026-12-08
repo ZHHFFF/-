@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:i="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>测试节目 / Fixture Show</title>
+    <i:author>Fixture Studio</i:author>
+    <description><![CDATA[English <b>and</b> 中文。]]></description>
+    <i:image href="https://example.org/cover.jpg"/>
+    <item>
+      <title>Original English episode</title>
+      <guid>fixture-1</guid>
+      <i:duration>01:23</i:duration>
+      <enclosure url="/audio/test.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Duplicate entry</title>
+      <guid>fixture-1</guid>
+      <enclosure url="/audio/duplicate.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Unsafe enclosure</title>
+      <enclosure url="http://example.org/track.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Video</title>
+      <enclosure url="https://example.org/track.mp4" type="video/mp4"/>
+    </item>
+    <item>
+      <title>日本語タイトル</title>
+      <enclosure url="https://example.org/second.mp3" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>

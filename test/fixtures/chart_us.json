@@ -1,0 +1,14 @@
+{
+  "feed": {
+    "id": {"label": "https://itunes.apple.com/us/rss/toppodcasts/limit=25/json"},
+    "updated": {"label": "2026-12-08T03:05:00Z"},
+    "entry": [
+      {
+        "id": {"attributes": {"im:id": "4502"}},
+        "im:name": {"label": "Fixture International Podcast"},
+        "im:artist": {"label": "Fixture Studio"},
+        "category": {"attributes": {"term": "Daily News"}}
+      }
+    ]
+  }
+}
